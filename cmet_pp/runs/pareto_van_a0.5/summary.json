@@ -1,0 +1,29 @@
+{
+  "method": "pareto_van_a0.5",
+  "num_samples": 100,
+  "shots": 10,
+  "use_esp": false,
+  "use_track_b": false,
+  "alpha": 0.5,
+  "Acc_emo_overall": 27.0,
+  "Acc_emo_per_class": {
+    "ANG": 15.0,
+    "DIS": 5.0,
+    "FEA": 20.0,
+    "HAP": 10.0,
+    "SAD": 85.0
+  },
+  "pred_distribution": {
+    "ANG": 11,
+    "DIS": 1,
+    "FEA": 7,
+    "HAP": 3,
+    "SAD": 78
+  },
+  "FID": 40.196,
+  "Temporal_Jitter_Acc": 0.3019,
+  "Mean_Prosody_Corr": -0.0255,
+  "Mean_Max_Mahalanobis": 4.432,
+  "Mean_Exp_Norm": 7.7247,
+  "elapsed_sec": 135.3
+}

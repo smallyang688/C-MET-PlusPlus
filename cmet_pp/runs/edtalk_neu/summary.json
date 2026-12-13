@@ -1,0 +1,27 @@
+{
+  "method": "edtalk_neu",
+  "num_samples": 300,
+  "inner_crop": 0.75,
+  "Acc_emo_overall": 21.67,
+  "Acc_emo_per_class": {
+    "ANG": 13.33,
+    "DIS": 0.0,
+    "FEA": 11.67,
+    "HAP": 1.67,
+    "SAD": 81.67
+  },
+  "pred_distribution": {
+    "ANG": 40,
+    "DIS": 1,
+    "FEA": 27,
+    "HAP": 4,
+    "SAD": 228
+  },
+  "FID": 31.922,
+  "Temporal_Jitter_Acc": 0.2866,
+  "Temporal_Vel_Std": 0.2025,
+  "Mean_Exp_Norm": 7.8529,
+  "elapsed_sec": 507.7,
+  "Sync_conf": 3.139,
+  "FVD_R3D18": 21.407
+}

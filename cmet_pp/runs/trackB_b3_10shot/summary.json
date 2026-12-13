@@ -1,0 +1,31 @@
+{
+  "method": "trackB_b3_10shot",
+  "num_samples": 300,
+  "shots": 10,
+  "use_esp": false,
+  "use_track_b": true,
+  "alpha": 1.25,
+  "Acc_emo_overall": 57.67,
+  "Acc_emo_per_class": {
+    "ANG": 28.33,
+    "DIS": 45.0,
+    "FEA": 25.0,
+    "HAP": 100.0,
+    "SAD": 90.0
+  },
+  "pred_distribution": {
+    "ANG": 31,
+    "DIS": 33,
+    "FEA": 21,
+    "HAP": 66,
+    "SAD": 149
+  },
+  "FID": 36.756,
+  "Temporal_Jitter_Acc": 0.2675,
+  "Mean_Prosody_Corr": 0.7269,
+  "Mean_Max_Mahalanobis": 5.107,
+  "Mean_Exp_Norm": 8.1697,
+  "elapsed_sec": 525.1,
+  "Sync_conf": 3.136,
+  "FVD_R3D18": 19.687
+}

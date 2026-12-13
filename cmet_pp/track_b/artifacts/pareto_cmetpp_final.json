@@ -1,0 +1,155 @@
+{
+  "alphas": [
+    0.5,
+    0.8,
+    1.0,
+    1.3,
+    1.5
+  ],
+  "vanilla": [
+    {
+      "alpha": 0.5,
+      "Acc_emo": 27.0,
+      "FID": 40.196,
+      "Jitter": 0.3019,
+      "MaxMaha": 4.432
+    },
+    {
+      "alpha": 0.8,
+      "Acc_emo": 37.0,
+      "FID": 45.646,
+      "Jitter": 0.3251,
+      "MaxMaha": 5.887
+    },
+    {
+      "alpha": 1.0,
+      "Acc_emo": 47.0,
+      "FID": 50.025,
+      "Jitter": 0.3427,
+      "MaxMaha": 6.99
+    },
+    {
+      "alpha": 1.3,
+      "Acc_emo": 46.0,
+      "FID": 57.21,
+      "Jitter": 0.3713,
+      "MaxMaha": 8.736
+    },
+    {
+      "alpha": 1.5,
+      "Acc_emo": 50.0,
+      "FID": 62.323,
+      "Jitter": 0.3914,
+      "MaxMaha": 9.939
+    }
+  ],
+  "track_b_nofinetune": [
+    {
+      "alpha": 0.5,
+      "Acc_emo": 26.0,
+      "FID": 40.332,
+      "Jitter": 0.2773,
+      "MaxMaha": 4.388
+    },
+    {
+      "alpha": 0.8,
+      "Acc_emo": 28.0,
+      "FID": 43.845,
+      "Jitter": 0.2553,
+      "MaxMaha": 5.237
+    },
+    {
+      "alpha": 1.0,
+      "Acc_emo": 33.0,
+      "FID": 45.615,
+      "Jitter": 0.2369,
+      "MaxMaha": 5.567
+    },
+    {
+      "alpha": 1.3,
+      "Acc_emo": 33.0,
+      "FID": 46.931,
+      "Jitter": 0.2181,
+      "MaxMaha": 5.761
+    },
+    {
+      "alpha": 1.5,
+      "Acc_emo": 33.0,
+      "FID": 47.209,
+      "Jitter": 0.2117,
+      "MaxMaha": 5.793
+    }
+  ],
+  "cmetpp_final": [
+    {
+      "alpha": 0.5,
+      "Acc_emo": 30.0,
+      "FID": 37.569,
+      "Jitter": 0.2819,
+      "MaxMaha": 3.756,
+      "per_class": {
+        "ANG": 20.0,
+        "DIS": 5.0,
+        "FEA": 15.0,
+        "HAP": 25.0,
+        "SAD": 85.0
+      }
+    },
+    {
+      "alpha": 0.8,
+      "Acc_emo": 44.0,
+      "FID": 39.381,
+      "Jitter": 0.2786,
+      "MaxMaha": 4.337,
+      "per_class": {
+        "ANG": 20.0,
+        "DIS": 10.0,
+        "FEA": 25.0,
+        "HAP": 80.0,
+        "SAD": 85.0
+      }
+    },
+    {
+      "alpha": 1.0,
+      "Acc_emo": 51.0,
+      "FID": 40.653,
+      "Jitter": 0.2717,
+      "MaxMaha": 4.706,
+      "per_class": {
+        "ANG": 25.0,
+        "DIS": 20.0,
+        "FEA": 25.0,
+        "HAP": 100.0,
+        "SAD": 85.0
+      }
+    },
+    {
+      "alpha": 1.3,
+      "Acc_emo": 55.0,
+      "FID": 42.26,
+      "Jitter": 0.2613,
+      "MaxMaha": 5.093,
+      "per_class": {
+        "ANG": 25.0,
+        "DIS": 40.0,
+        "FEA": 25.0,
+        "HAP": 100.0,
+        "SAD": 85.0
+      }
+    },
+    {
+      "alpha": 1.5,
+      "Acc_emo": 54.0,
+      "FID": 43.087,
+      "Jitter": 0.2562,
+      "MaxMaha": 5.267,
+      "per_class": {
+        "ANG": 25.0,
+        "DIS": 45.0,
+        "FEA": 25.0,
+        "HAP": 100.0,
+        "SAD": 75.0
+      }
+    }
+  ]
+}

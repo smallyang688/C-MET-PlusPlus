@@ -1,0 +1,29 @@
+{
+  "method": "shot_cmetpp_k5",
+  "num_samples": 100,
+  "shots": 5,
+  "use_esp": true,
+  "use_track_b": true,
+  "alpha": 1.25,
+  "Acc_emo_overall": 56.0,
+  "Acc_emo_per_class": {
+    "ANG": 25.0,
+    "DIS": 40.0,
+    "FEA": 35.0,
+    "HAP": 100.0,
+    "SAD": 80.0
+  },
+  "pred_distribution": {
+    "ANG": 10,
+    "DIS": 10,
+    "FEA": 10,
+    "HAP": 22,
+    "SAD": 48
+  },
+  "FID": 42.096,
+  "Temporal_Jitter_Acc": 0.2626,
+  "Mean_Prosody_Corr": 0.7378,
+  "Mean_Max_Mahalanobis": 5.064,
+  "Mean_Exp_Norm": 8.2112,
+  "elapsed_sec": 144.9
+}

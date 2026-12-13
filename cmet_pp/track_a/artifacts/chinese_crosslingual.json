@@ -1,0 +1,38 @@
+{
+  "raw_mean_cos": 0.3197,
+  "esp_mean_cos": 0.3701,
+  "raw_top1_acc": 30.0,
+  "esp_top1_acc": 30.0,
+  "per_emotion": {
+    "happy": {
+      "raw_cos": 0.4003,
+      "esp_cos": 0.411,
+      "raw_acc": 50.0,
+      "esp_acc": 50.0
+    },
+    "angry": {
+      "raw_cos": 0.5512,
+      "esp_cos": 0.563,
+      "raw_acc": 50.0,
+      "esp_acc": 50.0
+    },
+    "sad": {
+      "raw_cos": 0.3732,
+      "esp_cos": 0.5205,
+      "raw_acc": 50.0,
+      "esp_acc": 50.0
+    },
+    "fear": {
+      "raw_cos": 0.2454,
+      "esp_cos": 0.2698,
+      "raw_acc": 0.0,
+      "esp_acc": 0.0
+    },
+    "surprised": {
+      "raw_cos": 0.0282,
+      "esp_cos": 0.0864,
+      "raw_acc": 0.0,
+      "esp_acc": 0.0
+    }
+  }
+}

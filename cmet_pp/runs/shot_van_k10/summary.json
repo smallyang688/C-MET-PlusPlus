@@ -1,0 +1,29 @@
+{
+  "method": "shot_van_k10",
+  "num_samples": 100,
+  "shots": 10,
+  "use_esp": false,
+  "use_track_b": false,
+  "alpha": 1.0,
+  "Acc_emo_overall": 47.0,
+  "Acc_emo_per_class": {
+    "ANG": 20.0,
+    "DIS": 20.0,
+    "FEA": 45.0,
+    "HAP": 70.0,
+    "SAD": 80.0
+  },
+  "pred_distribution": {
+    "ANG": 6,
+    "DIS": 10,
+    "FEA": 11,
+    "HAP": 16,
+    "SAD": 57
+  },
+  "FID": 50.024,
+  "Temporal_Jitter_Acc": 0.3427,
+  "Mean_Prosody_Corr": -0.0255,
+  "Mean_Max_Mahalanobis": 6.99,
+  "Mean_Exp_Norm": 8.2892,
+  "elapsed_sec": 144.4
+}

@@ -1,0 +1,24 @@
+# Selected packages from the Linux C_MET environment (Python 3.9.23).
+# Install PyTorch 2.3.1 + torchvision 0.18.1 + torchaudio 2.3.1 separately.
+# See README for external C-MET resources and optional demo environments.
+av==12.3.0
+edge-tts==7.4.2
+face-alignment==1.4.1
+funasr==1.4.29
+huggingface_hub==0.36.2
+librosa==0.11.0
+matplotlib==3.9.4
+numpy==1.26.4
+omegaconf==2.3.1
+opencv-python==4.11.0.86
+pandas==2.3.3
+pillow==11.3.0
+python_speech_features==0.6
+pytorch-fid==0.3.0
+scikit-learn==1.6.1
+scipy==1.13.1
+sentence-transformers==5.1.2
+soundfile==0.13.1
+tqdm==4.70.1
+transformers==4.57.6
+umap-learn==0.5.12

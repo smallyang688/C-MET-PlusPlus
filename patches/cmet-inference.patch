@@ -1,0 +1,42 @@
+diff --git a/inference.py b/inference.py
+index eac66e4..b3e7d26 100644
+--- a/inference.py
++++ b/inference.py
+@@ -222,8 +222,12 @@ def main():
+ 
+     with torch.no_grad():
+         batch_vid = src_vid_target.view(-1, src_vid_target.size(2), src_vid_target.size(3), src_vid_target.size(4))
+-        ED_neu, _, _ = gen.compute_alpha_D(batch_vid)
+-        ED_neu = ED_neu.unsqueeze(0).to(device)
++        chunk_size = 16
++        ed_neu_chunks = []
++        for idx in range(0, batch_vid.size(0), chunk_size):
++            ed_chunk, _, _ = gen.compute_alpha_D(batch_vid[idx:idx + chunk_size])
++            ed_neu_chunks.append(ed_chunk)
++        ED_neu = torch.cat(ed_neu_chunks, dim=0).unsqueeze(0).to(device)
+ 
+     ED_ref_T = torch.zeros((1, T, ED_neu.size(2))).to(device)
+     predicted_alpha_D_exp = []
+diff --git a/src/util.py b/src/util.py
+index de021a0..aa2a1cd 100644
+--- a/src/util.py
++++ b/src/util.py
+@@ -31,7 +31,7 @@ def img_preprocessing(img_path, size):
+ def vid_preprocessing(vid_path):
+     vid_dict = torchvision.io.read_video(vid_path, pts_unit='sec')
+     vid = vid_dict[0].permute(0, 3, 1, 2).unsqueeze(0)
+-    fps = vid_dict[2]['video_fps']
++    fps = float(vid_dict[2]['video_fps'])
+     vid_norm = (vid / 255.0 - 0.5) * 2.0  # [-1, 1]
+     transform = transforms.Compose([
+         transforms.Resize((256, 256)),
+@@ -46,7 +46,8 @@ def save_video(vid_target_recon, save_path, fps):
+     vid = vid.clamp(-1, 1).cpu()
+     vid = ((vid - vid.min()) / (vid.max() - vid.min()) * 255).type('torch.ByteTensor')
+ 
+-    torchvision.io.write_video(save_path, vid[0], fps=fps)
++    fps_val = int(fps) if float(fps).is_integer() else float(fps)
++    torchvision.io.write_video(save_path, vid[0], fps=fps_val)
+ 
+ 
+ def parse_audio_length(audio_length, sr, fps):

@@ -1,0 +1,207 @@
+{
+  "elapsed_sec": 139.9,
+  "history": [
+    {
+      "step": 0,
+      "mean_cos": 0.2777,
+      "per_emo_cos": {
+        "ANG": 0.1287,
+        "DIS": 0.3876,
+        "FEA": 0.2126,
+        "HAP": 0.5409,
+        "SAD": 0.1186
+      },
+      "per_emo_norm": {
+        "ANG": 3.156,
+        "DIS": 3.439,
+        "FEA": 3.52,
+        "HAP": 3.185,
+        "SAD": 3.272
+      },
+      "latent_10d_acc": 42.17,
+      "latent_10d_per_class": {
+        "ANG": 23.5,
+        "DIS": 82.0,
+        "FEA": 25.5,
+        "HAP": 44.9,
+        "SAD": 34.6
+      },
+      "ext_teacher_cos": 1.0,
+      "val_maha": 4.309
+    },
+    {
+      "step": 200,
+      "train_loss": 0.6272,
+      "mean_cos": 0.4428,
+      "per_emo_cos": {
+        "ANG": 0.4316,
+        "DIS": 0.5609,
+        "FEA": 0.244,
+        "HAP": 0.7837,
+        "SAD": 0.1937
+      },
+      "per_emo_norm": {
+        "ANG": 2.897,
+        "DIS": 3.453,
+        "FEA": 2.47,
+        "HAP": 4.486,
+        "SAD": 1.963
+      },
+      "latent_10d_acc": 83.13,
+      "latent_10d_per_class": {
+        "ANG": 96.1,
+        "DIS": 82.0,
+        "FEA": 63.8,
+        "HAP": 95.9,
+        "SAD": 76.9
+      },
+      "ext_teacher_cos": 0.9474,
+      "val_maha": 3.945
+    },
+    {
+      "step": 400,
+      "train_loss": 0.6033,
+      "mean_cos": 0.4436,
+      "per_emo_cos": {
+        "ANG": 0.4345,
+        "DIS": 0.5574,
+        "FEA": 0.2445,
+        "HAP": 0.7753,
+        "SAD": 0.2065
+      },
+      "per_emo_norm": {
+        "ANG": 2.733,
+        "DIS": 3.253,
+        "FEA": 2.367,
+        "HAP": 4.266,
+        "SAD": 1.734
+      },
+      "latent_10d_acc": 83.94,
+      "latent_10d_per_class": {
+        "ANG": 92.2,
+        "DIS": 88.0,
+        "FEA": 78.7,
+        "HAP": 85.7,
+        "SAD": 75.0
+      },
+      "ext_teacher_cos": 0.9479,
+      "val_maha": 3.833
+    },
+    {
+      "step": 600,
+      "train_loss": 0.5861,
+      "mean_cos": 0.4351,
+      "per_emo_cos": {
+        "ANG": 0.4234,
+        "DIS": 0.5277,
+        "FEA": 0.2528,
+        "HAP": 0.7849,
+        "SAD": 0.1869
+      },
+      "per_emo_norm": {
+        "ANG": 2.72,
+        "DIS": 3.043,
+        "FEA": 2.273,
+        "HAP": 4.313,
+        "SAD": 1.736
+      },
+      "latent_10d_acc": 84.74,
+      "latent_10d_per_class": {
+        "ANG": 96.1,
+        "DIS": 86.0,
+        "FEA": 80.9,
+        "HAP": 85.7,
+        "SAD": 75.0
+      },
+      "ext_teacher_cos": 0.9575,
+      "val_maha": 3.761
+    },
+    {
+      "step": 800,
+      "train_loss": 0.4909,
+      "mean_cos": 0.4385,
+      "per_emo_cos": {
+        "ANG": 0.4311,
+        "DIS": 0.5333,
+        "FEA": 0.2639,
+        "HAP": 0.7753,
+        "SAD": 0.189
+      },
+      "per_emo_norm": {
+        "ANG": 2.598,
+        "DIS": 3.121,
+        "FEA": 2.199,
+        "HAP": 4.214,
+        "SAD": 1.685
+      },
+      "latent_10d_acc": 84.74,
+      "latent_10d_per_class": {
+        "ANG": 98.0,
+        "DIS": 88.0,
+        "FEA": 80.9,
+        "HAP": 85.7,
+        "SAD": 71.2
+      },
+      "ext_teacher_cos": 0.9727,
+      "val_maha": 3.71
+    },
+    {
+      "step": 1000,
+      "train_loss": 0.4598,
+      "mean_cos": 0.4423,
+      "per_emo_cos": {
+        "ANG": 0.4202,
+        "DIS": 0.5445,
+        "FEA": 0.2618,
+        "HAP": 0.7901,
+        "SAD": 0.1948
+      },
+      "per_emo_norm": {
+        "ANG": 2.805,
+        "DIS": 3.141,
+        "FEA": 2.29,
+        "HAP": 4.309,
+        "SAD": 1.727
+      },
+      "latent_10d_acc": 83.53,
+      "latent_10d_per_class": {
+        "ANG": 96.1,
+        "DIS": 86.0,
+        "FEA": 78.7,
+        "HAP": 85.7,
+        "SAD": 71.2
+      },
+      "ext_teacher_cos": 0.9737,
+      "val_maha": 3.74
+    },
+    {
+      "step": 1200,
+      "train_loss": 0.5722,
+      "mean_cos": 0.4405,
+      "per_emo_cos": {
+        "ANG": 0.4265,
+        "DIS": 0.5333,
+        "FEA": 0.2622,
+        "HAP": 0.7828,
+        "SAD": 0.1978
+      },
+      "per_emo_norm": {
+        "ANG": 2.74,
+        "DIS": 3.099,
+        "FEA": 2.243,
+        "HAP": 4.341,
+        "SAD": 1.676
+      },
+      "latent_10d_acc": 84.74,
+      "latent_10d_per_class": {
+        "ANG": 98.0,
+        "DIS": 86.0,
+        "FEA": 83.0,
+        "HAP": 85.7,
+        "SAD": 71.2
+      },
+      "ext_teacher_cos": 0.9768,
+      "val_maha": 3.723
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "demo_trump_phd_angry": {
+    "character": "trump",
+    "status": "ok",
+    "mp4": "cmetpp_keynote/assets/video/demo_trump_phd_angry.mp4",
+    "elapsed_sec": 34.2
+  },
+  "demo_trump_happy": {
+    "character": "trump",
+    "status": "ok",
+    "mp4": "cmetpp_keynote/assets/video/demo_trump_happy.mp4",
+    "elapsed_sec": 26.9
+  },
+  "demo_justin_charisma": {
+    "character": "justin_sun",
+    "status": "ok",
+    "mp4": "cmetpp_keynote/assets/video/demo_justin_charisma.mp4",
+    "elapsed_sec": 24.6
+  },
+  "demo_doubao_sarcastic": {
+    "character": "doubao",
+    "status": "ok",
+    "mp4": "cmetpp_keynote/assets/video/demo_doubao_sarcastic.mp4",
+    "elapsed_sec": 27.9
+  },
+  "demo_nailong_happy": {
+    "character": "nailong",
+    "status": "ok",
+    "mp4": "cmet_pp/runs/cross_domain_audit/lp_probe_nailong.mp4",
+    "elapsed_sec": 25.0
+  },
+  "demo_naiwa_angry": {
+    "character": "naiwa",
+    "status": "failed",
+    "error": "No face detected in the source image!",
+    "elapsed_sec": 8.5
+  },
+  "demo_naidan_cry": {
+    "character": "naidan",
+    "status": "failed",
+    "error": "No face detected in the source image!",
+    "elapsed_sec": 6.9
+  },
+  "exam_intro": {
+    "character": "doubao",
+    "status": "ok",
+    "mp4": "cmetpp_keynote/assets/video/exam_intro.mp4",
+    "elapsed_sec": 31.3
+  },
+  "exam_q1_prompt": {
+    "character": "trump",
+    "status": "ok",
+    "mp4": "cmetpp_keynote/assets/video/exam_q1_prompt.mp4",
+    "elapsed_sec": 37.2
+  },
+  "exam_q1_right": {
+    "character": "trump",
+    "status": "ok",
+    "mp4": "cmetpp_keynote/assets/video/exam_q1_right.mp4",
+    "elapsed_sec": 23.0
+  },
+  "exam_q2_prompt": {
+    "character": "justin_sun",
+    "status": "ok",
+    "mp4": "cmetpp_keynote/assets/video/exam_q2_prompt.mp4",
+    "elapsed_sec": 39.1
+  },
+  "exam_q2_right": {
+    "character": "justin_sun",
+    "status": "ok",
+    "mp4": "cmetpp_keynote/assets/video/exam_q2_right.mp4",
+    "elapsed_sec": 31.2
+  },
+  "exam_q3_prompt": {
+    "character": "doubao",
+    "status": "ok",
+    "mp4": "cmetpp_keynote/assets/video/exam_q3_prompt.mp4",
+    "elapsed_sec": 35.9
+  },
+  "exam_q3_wrong": {
+    "character": "doubao",
+    "status": "ok",
+    "mp4": "cmetpp_keynote/assets/video/exam_q3_wrong.mp4",
+    "elapsed_sec": 29.5
+  },
+  "bonus_doubao_charisma": {
+    "character": "doubao",
+    "status": "ok",
+    "mp4": "cmetpp_keynote/assets/video/bonus_doubao_charisma.mp4",
+    "elapsed_sec": 26.8
+  },
+  "bonus_trump_sarcastic": {
+    "character": "trump",
+    "status": "ok",
+    "mp4": "cmetpp_keynote/assets/video/bonus_trump_sarcastic.mp4",
+    "elapsed_sec": 30.9
+  },
+  "bonus_justin_excited": {
+    "character": "justin_sun",
+    "status": "ok",
+    "mp4": "cmetpp_keynote/assets/video/bonus_justin_excited.mp4",
+    "elapsed_sec": 25.9
+  }
+}

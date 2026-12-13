@@ -1,0 +1,122 @@
+{
+  "num_samples": 1546,
+  "gt_upper_bound": {
+    "method": "gt_upper_bound",
+    "num_samples": 1546,
+    "Acc_emo_overall": 82.92,
+    "Acc_emo_per_class": {
+      "ANG": 89.97,
+      "DIS": 92.81,
+      "FEA": 75.08,
+      "HAP": 93.83,
+      "SAD": 63.96
+    },
+    "FID": 0.0,
+    "FVD_R3D18": 0.0
+  },
+  "methods": {
+    "edtalk_neu": {
+      "method": "edtalk_neu",
+      "num_samples": 1546,
+      "Acc_emo_overall": 20.31,
+      "Acc_emo_per_class": {
+        "ANG": 16.5,
+        "DIS": 0.68,
+        "FEA": 11.85,
+        "HAP": 1.62,
+        "SAD": 70.45
+      },
+      "FID": 28.65,
+      "FVD_R3D18": 17.7,
+      "Temporal_Jitter_Acc": 0.2745,
+      "Mean_Prosody_Corr": 0.0,
+      "Mean_Max_Mahalanobis": 3.375
+    },
+    "cmet_1shot": {
+      "method": "cmet_1shot",
+      "num_samples": 1546,
+      "Acc_emo_overall": 36.55,
+      "Acc_emo_per_class": {
+        "ANG": 8.41,
+        "DIS": 25.0,
+        "FEA": 15.81,
+        "HAP": 60.06,
+        "SAD": 74.35
+      },
+      "FID": 38.21,
+      "FVD_R3D18": 18.45,
+      "Temporal_Jitter_Acc": 0.3396,
+      "Mean_Prosody_Corr": -0.0909,
+      "Mean_Max_Mahalanobis": 6.843
+    },
+    "cmet_10shot": {
+      "method": "cmet_10shot",
+      "num_samples": 1546,
+      "Acc_emo_overall": 44.89,
+      "Acc_emo_per_class": {
+        "ANG": 7.44,
+        "DIS": 26.03,
+        "FEA": 34.65,
+        "HAP": 76.62,
+        "SAD": 79.55
+      },
+      "FID": 37.99,
+      "FVD_R3D18": 17.7,
+      "Temporal_Jitter_Acc": 0.336,
+      "Mean_Prosody_Corr": -0.0789,
+      "Mean_Max_Mahalanobis": 6.798
+    },
+    "trackB_10shot_noft": {
+      "method": "trackB_10shot_noft",
+      "num_samples": 1546,
+      "Acc_emo_overall": 39.39,
+      "Acc_emo_per_class": {
+        "ANG": 9.06,
+        "DIS": 16.78,
+        "FEA": 27.96,
+        "HAP": 60.39,
+        "SAD": 82.47
+      },
+      "FID": 35.25,
+      "FVD_R3D18": 17.12,
+      "Temporal_Jitter_Acc": 0.2347,
+      "Mean_Prosody_Corr": 0.8345,
+      "Mean_Max_Mahalanobis": 5.56
+    },
+    "cmetpp_final_1shot": {
+      "method": "cmetpp_final_1shot",
+      "num_samples": 1546,
+      "Acc_emo_overall": 50.19,
+      "Acc_emo_per_class": {
+        "ANG": 27.18,
+        "DIS": 39.38,
+        "FEA": 17.33,
+        "HAP": 89.61,
+        "SAD": 79.22
+      },
+      "FID": 32.34,
+      "FVD_R3D18": 15.52,
+      "Temporal_Jitter_Acc": 0.2607,
+      "Mean_Prosody_Corr": 0.6973,
+      "Mean_Max_Mahalanobis": 4.976
+    },
+    "cmetpp_final_10shot": {
+      "method": "cmetpp_final_10shot",
+      "num_samples": 1546,
+      "Acc_emo_overall": 54.01,
+      "Acc_emo_per_class": {
+        "ANG": 26.54,
+        "DIS": 45.55,
+        "FEA": 19.76,
+        "HAP": 98.7,
+        "SAD": 81.49
+      },
+      "FID": 32.17,
+      "FVD_R3D18": 15.48,
+      "Temporal_Jitter_Acc": 0.2609,
+      "Mean_Prosody_Corr": 0.7167,
+      "Mean_Max_Mahalanobis": 4.963
+    }
+  },
+  "elapsed_sec": 4712.8
+}

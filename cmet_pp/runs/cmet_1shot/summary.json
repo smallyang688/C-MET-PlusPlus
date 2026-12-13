@@ -1,0 +1,27 @@
+{
+  "method": "cmet_1shot",
+  "num_samples": 300,
+  "inner_crop": 0.75,
+  "Acc_emo_overall": 36.33,
+  "Acc_emo_per_class": {
+    "ANG": 10.0,
+    "DIS": 18.33,
+    "FEA": 10.0,
+    "HAP": 60.0,
+    "SAD": 83.33
+  },
+  "pred_distribution": {
+    "ANG": 19,
+    "DIS": 38,
+    "FEA": 10,
+    "HAP": 43,
+    "SAD": 190
+  },
+  "FID": 43.495,
+  "Temporal_Jitter_Acc": 0.3485,
+  "Temporal_Vel_Std": 0.2158,
+  "Mean_Exp_Norm": 8.1175,
+  "elapsed_sec": 528.1,
+  "Sync_conf": 3.161,
+  "FVD_R3D18": 23.846
+}

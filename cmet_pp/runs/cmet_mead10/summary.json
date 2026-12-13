@@ -1,0 +1,25 @@
+{
+  "method": "cmet_mead10",
+  "num_samples": 300,
+  "inner_crop": 0.75,
+  "Acc_emo_overall": 44.33,
+  "Acc_emo_per_class": {
+    "ANG": 8.33,
+    "DIS": 11.67,
+    "FEA": 40.0,
+    "HAP": 76.67,
+    "SAD": 85.0
+  },
+  "pred_distribution": {
+    "ANG": 18,
+    "DIS": 18,
+    "FEA": 29,
+    "HAP": 60,
+    "SAD": 175
+  },
+  "FID": 43.2,
+  "Temporal_Jitter_Acc": 0.3454,
+  "Temporal_Vel_Std": 0.2157,
+  "Mean_Exp_Norm": 8.2153,
+  "elapsed_sec": 813.2
+}

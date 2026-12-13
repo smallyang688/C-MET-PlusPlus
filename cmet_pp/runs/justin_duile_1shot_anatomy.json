@@ -1,0 +1,56 @@
+{
+  "clip_text": "哦~ 你讲得太对了！",
+  "clip_duration_sec": 1.5,
+  "vanilla_1shot": {
+    "norm": 5.797,
+    "consistency_vs_5clip": 0.2148,
+    "audio_ood_sims": {
+      "sarcastic": 0.6718,
+      "charismatic": 0.6998,
+      "empathetic": 0.0246,
+      "envious": 0.5431,
+      "romantic": 0.1814,
+      "desirous": 0.3103
+    },
+    "visual_norm": 2.934,
+    "visual_basic_sims": {
+      "angry": 0.1531,
+      "contempt": 0.6917,
+      "disgusted": 0.5419,
+      "fear": -0.0272,
+      "happy": 0.9818,
+      "sad": 0.1754,
+      "surprised": 0.0782
+    }
+  },
+  "esp_1shot": {
+    "norm": 11.037,
+    "consistency_vs_5clip": 0.9031,
+    "audio_ood_sims": {
+      "sarcastic": 0.9691,
+      "charismatic": 0.9248,
+      "empathetic": 0.2835,
+      "envious": 0.8256,
+      "romantic": 0.2899,
+      "desirous": 0.462
+    },
+    "visual_norm": 4.402,
+    "visual_basic_sims": {
+      "angry": 0.4331,
+      "contempt": 0.5765,
+      "disgusted": 0.2994,
+      "fear": 0.0889,
+      "happy": 0.9985,
+      "sad": -0.1429,
+      "surprised": 0.3968
+    },
+    "visual_ood_sims": {
+      "sarcastic": 0.9574,
+      "charismatic": 0.9165,
+      "empathetic": -0.0094,
+      "envious": 0.4776,
+      "romantic": 0.0523,
+      "desirous": 0.1224
+    }
+  }
+}

@@ -1,0 +1,87 @@
+# C-MET++ · 跨模态说话人脸情绪编辑
+
+[交互演示](https://smallyang688.github.io/C-MET-PlusPlus-Page/) · [网页源码](https://github.com/smallyang688/C-MET-PlusPlus-Page) · [完整评测 JSON](cmet_pp/runs/full1546_benchmark.json) · [原版 C-MET](https://github.com/ChanHyeok-Choi/C-MET)
+
+给定一段说话视频，能否只用一句参考语音改变人物的表情，同时尽量保持身份、头部姿态和口型？这份《多模态学习》课程项目基于 [Cross-Modal Emotion Transfer for Emotion Editing in Talking Face Video](https://arxiv.org/abs/2604.07786)，研究少样本情绪迁移、文本控制和跨角色表情编辑。
+
+## 实验结果
+
+在 CREMA-D 的 1,546 对测试样本上，C-MET++ 使用一条目标情绪参考和一条中性参考时，Emotion-FAN 的五分类准确率为 **50.19%**，比原版 10-shot 高 **5.30 个百分点**。只在原版上增加时序平滑和强度约束时，抖动下降，情绪准确率也下降。完整版加入语音提纯和连接器微调，改善了两项指标。
+
+| 方法 | 情绪准确率 ↑ | FID ↓ | FVD-R3D18 ↓ | 表情抖动 ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| C-MET 1-shot | 36.55% | 38.21 | 18.45 | 0.3396 |
+| C-MET 10-shot | 44.89% | 37.99 | 17.70 | 0.3360 |
+| 仅 Track B 后处理，10-shot | 39.39% | 35.25 | 17.12 | 0.2347 |
+| C-MET++ 1-shot | 50.19% | 32.34 | 15.52 | 0.2607 |
+| C-MET++ 10-shot | 54.01% | 32.17 | 15.48 | 0.2609 |
+
+这些数值来自本项目的 [EDTalk 评测流程](cmet_pp/eval_full1546.py)。同一分类器在真实目标视频上的准确率为 82.92%。不同情绪的收益有差异，例如 10-shot 的恐惧识别率从 34.65% 降至 19.76%。静态页面的角色演示另行渲染，不计入上表。
+
+**数据划分**　ESP 拟合和 B3 微调按片段排除测试样本。同一说话人可能同时出现在训练和测试中。用于约束表情分布的统计量来自测试片段的 EDTalk 缓存，评测参考语音从完整语音池按类抽取。解读结果时应考虑这些条件。开发集的 300 对样本从测试表中抽取，用于探索和消融。
+
+## 代码导览
+
+| 入口 | 作用 |
+| --- | --- |
+| [track_a/esp.py](cmet_pp/track_a/esp.py) | 提纯语音情绪向量，减少说话人和台词干扰 |
+| [track_a/text_bridge.py](cmet_pp/track_a/text_bridge.py) | 把中英文情绪描述映射到语音情绪空间 |
+| [track_b/](cmet_pp/track_b/) | 依据韵律调节强度，平滑表情轨迹并约束幅度 |
+| [train_cmetpp_b3.py](cmet_pp/train_cmetpp_b3.py) | 用特征监督和教师蒸馏微调表情连接器 |
+| [runs/](cmet_pp/runs/) | 全量评测、开发集消融、跨角色测试和扩展情绪分析 |
+| [render_story_demos.py](cmet_pp/render_story_demos.py) | 生成展示用的驱动序列 |
+| [mascot_rig_engine.py](cmet_pp/mascot_rig_engine.py) | 用规则将表情和韵律信号映射到卡通角色 |
+
+## 运行研究代码
+
+若只需查看实验结果，可以直接打开上面的 JSON 或交互演示。以下步骤面向需要重新运行训练和评测的读者。
+
+### 1. 准备代码和环境
+
+在 Linux 上使用 Python 3.9、FFmpeg 和支持 CUDA 的 PyTorch。实验环境使用 PyTorch 2.3.1、torchvision 0.18.1 和 torchaudio 2.3.1（CUDA 12.1）。[requirements.txt](requirements.txt) 记录核心依赖版本，尚未在全新环境中逐项复现。上游项目的可选演示依赖可能需要独立环境。
+
+```bash
+git clone https://github.com/smallyang688/C-MET-PlusPlus.git
+cd C-MET-PlusPlus
+git clone https://github.com/ChanHyeok-Choi/C-MET.git C-MET
+git -C C-MET checkout 44ccf3a88cf46b4db56755ca93f2fad12a660fbb
+git -C C-MET apply ../patches/cmet-inference.patch
+python -m pip install torch==2.3.1 torchvision==0.18.1 torchaudio==2.3.1 --index-url https://download.pytorch.org/whl/cu121
+python -m pip install -r requirements.txt
+```
+
+补丁包含本项目对上游推理代码的两项改动，分别是分块提取表情特征和处理视频帧率类型。上游代码的 Apache 2.0 许可证见 [patches/LICENSE-C-MET](patches/LICENSE-C-MET)。
+
+### 2. 准备外部资源
+
+按 [C-MET 的说明](https://github.com/ChanHyeok-Choi/C-MET#-quick-start) 获取权重，按 [CREMA-D](https://github.com/CheyneyComputerScience/CREMA-D) 的使用条件获取原始数据。确认以下路径可用，保留上游的音频特征和测试清单。
+
+```text
+C-MET/
+├── audios/{MEAD,gemini}/
+├── checkpoints/_epoch_2105_checkpoint_step000200000.pth
+├── pretrained_weights/{Audio2Lip.pt,EDTalk.pt}
+├── evaluation/Emotion-FAN/checkpoints/Emotion-FAN_CREMA_D.pth
+└── dataset/CREMA_D/
+    ├── test.csv
+    └── raw/{AudioWAV,VideoFlash}/
+```
+
+### 3. 提取特征、训练并评测
+
+以下命令从研究仓库根目录执行。首次运行可能下载预训练模型，重新评测会更新仓库里的同名实验文件。
+
+```bash
+python cmet_pp/preprocess_cremad.py
+python cmet_pp/cache_features.py --part all
+python cmet_pp/extract_train_edtalk.py
+python cmet_pp/track_a/esp.py
+python cmet_pp/train_cmetpp_b3.py
+python cmet_pp/eval_full1546.py
+```
+
+### 可选的展示组件
+
+[LivePortrait](https://github.com/KwaiVGI/LivePortrait/tree/9b294b3d0536135442ea73cb01e6cb3ca7029dd3) 与 [CosyVoice](https://github.com/FunAudioLLM/CosyVoice/tree/074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc) 分别用于跨角色重定向和语音合成，使用各自的环境。展示脚本约定这两个目录与 `cmet_pp/` 同级，并需要自行准备有权使用的 `assets_custom/` 素材。研究仓库不分发数据集、模型权重、原始录音或课程课件。
+
+如需从本仓库的实验摘要更新网页数据，可将网页仓库克隆到 `cmetpp_keynote/` 后运行 `python cmet_pp/build_keynote_data.py`。发布前检查生成文件，避免包含本地路径或私人脚本。演示中的语音和人像包含合成或编辑内容，不代表相关人物的实际发言或立场。

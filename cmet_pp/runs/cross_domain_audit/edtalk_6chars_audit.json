@@ -1,0 +1,94 @@
+{
+  "trump": {
+    "tier": "Tier 1A \u00b7 Real Human (Western)",
+    "audio_key": "demo_trump_phd_angry",
+    "emo_key": "MEAD/angry",
+    "sfd_detected": true,
+    "sfd_conf": 1.0,
+    "sfd_box": [
+      176.0,
+      119.1,
+      355.9,
+      365.4
+    ],
+    "edtalk_direct_clip_i": 0.9336,
+    "edtalk_pti_clip_i": null,
+    "edtalk_direct_mp4": "cmet_pp/runs/cross_domain_audit/edtalk_direct_trump.mp4",
+    "edtalk_direct_frame": "cmet_pp/runs/cross_domain_audit/edtalk_direct_trump_frame.png"
+  },
+  "justin_sun": {
+    "tier": "Tier 1B \u00b7 Real Human (East Asian)",
+    "audio_key": "demo_justin_charisma",
+    "emo_key": "gemini/charismatic",
+    "sfd_detected": true,
+    "sfd_conf": 1.0,
+    "sfd_box": [
+      231.2,
+      137.5,
+      365.6,
+      313.9
+    ],
+    "edtalk_direct_clip_i": 0.7364,
+    "edtalk_pti_clip_i": null,
+    "edtalk_direct_mp4": "cmet_pp/runs/cross_domain_audit/edtalk_direct_justin_sun.mp4",
+    "edtalk_direct_frame": "cmet_pp/runs/cross_domain_audit/edtalk_direct_justin_sun_frame.png"
+  },
+  "doubao": {
+    "tier": "Tier 2 \u00b7 3D Stylized Humanoid",
+    "audio_key": "demo_doubao_sarcastic",
+    "emo_key": "gemini/sarcastic",
+    "sfd_detected": true,
+    "sfd_conf": 1.0,
+    "sfd_box": [
+      175.9,
+      147.9,
+      380.5,
+      345.0
+    ],
+    "edtalk_direct_clip_i": 0.8597,
+    "edtalk_pti_clip_i": 0.9039,
+    "edtalk_direct_mp4": "cmet_pp/runs/cross_domain_audit/edtalk_direct_doubao.mp4",
+    "edtalk_direct_frame": "cmet_pp/runs/cross_domain_audit/edtalk_direct_doubao_frame.png"
+  },
+  "nailong": {
+    "tier": "Tier 3A \u00b7 3D Non-Human Mascot",
+    "audio_key": "demo_nailong_happy",
+    "emo_key": "MEAD/happy",
+    "sfd_detected": true,
+    "sfd_conf": 0.7268,
+    "sfd_box": [
+      191.0,
+      52.1,
+      454.4,
+      401.2
+    ],
+    "edtalk_direct_clip_i": 0.7837,
+    "edtalk_pti_clip_i": 0.789,
+    "edtalk_direct_mp4": "cmet_pp/runs/cross_domain_audit/edtalk_direct_nailong.mp4",
+    "edtalk_direct_frame": "cmet_pp/runs/cross_domain_audit/edtalk_direct_nailong_frame.png"
+  },
+  "naiwa": {
+    "tier": "Tier 3B \u00b7 Hybrid Frog-Dragon",
+    "audio_key": "demo_naiwa_angry",
+    "emo_key": "MEAD/angry",
+    "sfd_detected": false,
+    "sfd_conf": 0.0,
+    "sfd_box": [],
+    "edtalk_direct_clip_i": 0.8691,
+    "edtalk_pti_clip_i": null,
+    "edtalk_direct_mp4": "cmet_pp/runs/cross_domain_audit/edtalk_direct_naiwa.mp4",
+    "edtalk_direct_frame": "cmet_pp/runs/cross_domain_audit/edtalk_direct_naiwa_frame.png"
+  },
+  "naidan": {
+    "tier": "Tier 3C \u00b7 Pure Egg Topology",
+    "audio_key": "demo_naidan_cry",
+    "emo_key": "MEAD/sad",
+    "sfd_detected": false,
+    "sfd_conf": 0.0,
+    "sfd_box": [],
+    "edtalk_direct_clip_i": 0.8899,
+    "edtalk_pti_clip_i": null,
+    "edtalk_direct_mp4": "cmet_pp/runs/cross_domain_audit/edtalk_direct_naidan.mp4",
+    "edtalk_direct_frame": "cmet_pp/runs/cross_domain_audit/edtalk_direct_naidan_frame.png"
+  }
+}
