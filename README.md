@@ -28,6 +28,7 @@
 | [track_a/text_bridge.py](cmet_pp/track_a/text_bridge.py) | 把中英文情绪描述映射到语音情绪空间 |
 | [track_b/](cmet_pp/track_b/) | 依据韵律调节强度，平滑表情轨迹并约束幅度 |
 | [train_cmetpp_b3.py](cmet_pp/train_cmetpp_b3.py) | 用特征监督和教师蒸馏微调表情连接器 |
+| [reference_average.py](cmet_pp/reference_average.py) | 逐对累加十个语音差向量，复现原版十对参考的均值计算 |
 | [fit_sarcasm.py](cmet_pp/fit_sarcasm.py) | 用七个基本情绪方向拟合讽刺语气，再比较原版连接器的表情预测 |
 | [runs/](cmet_pp/runs/) | 全量评测、开发集消融、跨角色测试和扩展情绪分析 |
 | [render_story_demos.py](cmet_pp/render_story_demos.py) | 生成展示用的驱动序列 |
@@ -79,6 +80,17 @@ python cmet_pp/extract_train_edtalk.py
 python cmet_pp/track_a/esp.py
 python cmet_pp/train_cmetpp_b3.py
 python cmet_pp/eval_full1546.py
+```
+
+### 复现原版的十对参考
+
+[原版推理代码](https://github.com/ChanHyeok-Choi/C-MET/blob/44ccf3a88cf46b4db56755ca93f2fad12a660fbb/inference.py#L173-L184)独立抽取 10 条目标语气和 10 条中性语音，分别求均值再相减。[图 2 动画](https://smallyang688.github.io/C-MET-PlusPlus-Page/?present=1&step=average#fig-pipeline)将两组录音按抽样顺序排列，逐行计算 Δaᵢ = E(目标ᵢ) − E(中性ᵢ)，把十个差相加再除以十，结果相同。录音无需同人同句。
+
+我们固定一次抽样，用原版自带的 Gemini 讽刺语音和 MEAD 中性语音的 1,024 维特征作图。用剩下 15 条讽刺和 150 条中性语音的均值差作参照，第一对的方向余弦为 0.895，十对平均为 0.954。曲线只反映这次抽样的方向一致性，可能上下波动。原版模型无需这步对照。请先准备好原版 C-MET/audios 目录，在仓库根目录运行以下命令。
+
+```bash
+python cmet_pp/reference_average.py
+python cmet_pp/reference_average.py --web > average-data.js
 ```
 
 ### 复现讽刺语气的组合实验
