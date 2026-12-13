@@ -82,6 +82,12 @@ python cmet_pp/train_cmetpp_b3.py
 python cmet_pp/eval_full1546.py
 ```
 
+### 复现三维 UMAP
+
+运行上面的 `python cmet_pp/track_a/esp.py` 会生成两份结果。报告沿用 `umap_esp.json`，网页图 3 使用 `umap_esp_3d.json`。两者来自相同的 341 对 CREMA-D 语音和相同的中性参考。用原始和 ESP 处理后的 1,024 维语音差向量分别拟合三维 UMAP，设置为 `n_components=3, n_neighbors=15, min_dist=0.15, metric="cosine", random_state=42`。
+
+网页保留两组原始三维坐标，显示时先分别居中，再按录音对应关系做正交 Procrustes 对齐。对齐使用坐标，不使用情绪标签，保持每组点内的欧氏距离。切换动画帮助跟踪样本。情绪、说话人轮廓系数在 1,024 维特征空间中用余弦距离计算。仓库保留[网页展示用的坐标](cmet_pp/track_a/artifacts/umap_esp_3d.json)。我们在原实验环境中用 PyTorch 默认的 24 个 CPU 线程复算过，结果与该文件一致。重新拟合 ESP 时，线程数或数值库的变化可能影响投影。
+
 ### 复现原版的十对参考
 
 [原版推理代码](https://github.com/ChanHyeok-Choi/C-MET/blob/44ccf3a88cf46b4db56755ca93f2fad12a660fbb/inference.py#L173-L184)独立抽取 10 条目标语气和 10 条中性语音，分别求均值再相减。[图 2 动画](https://smallyang688.github.io/C-MET-PlusPlus-Page/?present=1&step=average#fig-pipeline)将两组录音按抽样顺序排列，逐行计算 Δaᵢ = E(目标ᵢ) − E(中性ᵢ)，把十个差相加再除以十，结果相同。录音无需同人同句。

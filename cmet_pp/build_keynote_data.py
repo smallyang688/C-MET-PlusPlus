@@ -22,7 +22,7 @@ def load_json_safe(path):
 def main():
     payload = {
         "full1546": load_json_safe(os.path.join(PROJECT_ROOT, "cmet_pp/runs/full1546_benchmark.json")),
-        "umap": load_json_safe(os.path.join(PROJECT_ROOT, "cmet_pp/track_a/artifacts/umap_esp.json")),
+        "umap": load_json_safe(os.path.join(PROJECT_ROOT, "cmet_pp/track_a/artifacts/umap_esp_3d.json")),
         "prosody": load_json_safe(os.path.join(PROJECT_ROOT, "cmet_pp/track_b/artifacts/prosody_sync_curve.json")),
         "pareto": load_json_safe(os.path.join(PROJECT_ROOT, "cmet_pp/track_b/artifacts/pareto_cmetpp_final.json")),
         "shots": load_json_safe(os.path.join(PROJECT_ROOT, "cmet_pp/track_a/artifacts/shot_curve_video.json")),

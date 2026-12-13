@@ -305,10 +305,9 @@ def build_zero_leakage_esp():
         json.dump(shot_curve, f, indent=2)
 
     # === 2. 1-Shot Semantic Vector UMAP Disentanglement (for Web Tab 1!) ===
-    import umap
     from sklearn.metrics import silhouette_score
 
-    # Evaluate on the 5 emotional classes of held-out test clips (top 10 speakers)
+    # Evaluate on the 5 emotional classes of held-out test clips (top 12 speakers)
     non_neu_test = [i for i in test_idx if emos[i] != "NEU"]
     top_spks = set(pd.Series([spks[i] for i in non_neu_test]).value_counts().index[:12])
     sub_idx = [i for i in non_neu_test if spks[i] in top_spks]
@@ -337,33 +336,54 @@ def build_zero_leakage_esp():
     print(f"  Emotion Silhouette (higher=better): Raw 1-shot={sil_emo_raw:+.4f} -> ESP 1-shot={sil_emo_esp:+.4f}")
     print(f"  Speaker Silhouette (lower=better) : Raw 1-shot={sil_spk_raw:+.4f} -> ESP 1-shot={sil_spk_esp:+.4f}")
 
-    emb_raw = umap.UMAP(n_neighbors=15, min_dist=0.15, metric="cosine", random_state=42).fit_transform(X_raw)
-    emb_esp = umap.UMAP(n_neighbors=15, min_dist=0.15, metric="cosine", random_state=42).fit_transform(X_esp)
-
-    umap_payload = {
-        "metrics": {
-            "emotion_silhouette_raw": round(sil_emo_raw, 4),
-            "emotion_silhouette_esp": round(sil_emo_esp, 4),
-            "speaker_silhouette_raw": round(sil_spk_raw, 4),
-            "speaker_silhouette_esp": round(sil_spk_esp, 4),
-        },
-        "points": [
-            {
-                "clip_id": clip_ids[sub_idx[j]],
-                "emotion": y_emo[j],
-                "speaker": y_spk[j],
-                "raw_x": round(float(emb_raw[j, 0]), 4),
-                "raw_y": round(float(emb_raw[j, 1]), 4),
-                "esp_x": round(float(emb_esp[j, 0]), 4),
-                "esp_y": round(float(emb_esp[j, 1]), 4),
-            }
-            for j in range(len(sub_idx))
-        ],
+    metrics = {
+        "emotion_silhouette_raw": round(sil_emo_raw, 4),
+        "emotion_silhouette_esp": round(sil_emo_esp, 4),
+        "speaker_silhouette_raw": round(sil_spk_raw, 4),
+        "speaker_silhouette_esp": round(sil_spk_esp, 4),
     }
-    umap_path = os.path.join(OUT_A_DIR, "umap_esp.json")
-    with open(umap_path, "w") as f:
-        json.dump(umap_payload, f)
-    print(f"Saved UMAP visualization JSON -> {umap_path} ({len(sub_idx)} points)")
+    # Project the same sampled pairs in both dimensions. The quantitative
+    # metrics above always use the original 1,024-dimensional directions.
+    for dim, filename in [(2, "umap_esp.json"), (3, "umap_esp_3d.json")]:
+        coords = project_speech(X_raw, X_esp, dim)
+        points = [
+            {"clip_id": clip_ids[i], "speaker": spks[i], "emotion": emos[i], **xyz}
+            for i, xyz in zip(sub_idx, coords)
+        ]
+        payload = {"metrics": metrics, "points": points}
+        if dim == 3:
+            payload["view_alignment"] = view_alignment(points)
+        path = Path(OUT_A_DIR) / filename
+        with path.open("w") as f:
+            json.dump(payload, f)
+        print(f"Saved {dim}D UMAP visualization -> {path} ({len(points)} points)")
+
+
+def project_speech(raw, purified, dimensions):
+    """Fit each view separately. Keep the 2D report and 3D web coordinates distinct."""
+    import umap
+
+    def fit(features):
+        return umap.UMAP(n_components=dimensions, n_neighbors=15, min_dist=0.15,
+                         metric="cosine", random_state=42, n_jobs=1).fit_transform(features)
+
+    coords = {"raw": fit(raw), "esp": fit(purified)}
+    return [
+        {f"{name}_{axis}": round(float(values[i, j]), 4)
+         for name, values in coords.items()
+         for j, axis in enumerate("xyz"[:dimensions])}
+        for i in range(len(raw))
+    ]
+
+
+def view_alignment(points):
+    """Orthogonal Procrustes for the viewer. Never use emotion labels or change distances."""
+    def centered(name):
+        xyz = np.array([[p[f"{name}_{axis}"] for axis in "xyz"] for p in points])
+        return xyz - xyz.mean(axis=0)
+
+    u, _, vt = np.linalg.svd(centered("esp").T @ centered("raw"))
+    return (u @ vt).round(10).tolist()
 
 
 if __name__ == "__main__":
