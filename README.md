@@ -88,6 +88,14 @@ python cmet_pp/eval_full1546.py
 
 网页保留两组原始三维坐标，显示时先分别居中，再按录音对应关系做正交 Procrustes 对齐。对齐使用坐标，不使用情绪标签，保持每组点内的欧氏距离。切换动画帮助跟踪样本。情绪、说话人轮廓系数在 1,024 维特征空间中用余弦距离计算。仓库保留[网页展示用的坐标](cmet_pp/track_a/artifacts/umap_esp_3d.json)。我们在原实验环境中用 PyTorch 默认的 24 个 CPU 线程复算过，结果与该文件一致。重新拟合 ESP 时，线程数或数值库的变化可能影响投影。
 
+### ESP 处理前后的类内和类间距离
+
+[图 3](https://smallyang688.github.io/C-MET-PlusPlus-Page/#fig-esp) 和[原始统计](cmet_pp/track_a/artifacts/esp_distances.json)使用相同的 341 对 CREMA-D 参考语音。调用上面的 ESP 脚本即可复算。ESP 会校准向量长度，因此先对两组 1,024 维语音差向量分别做 L2 归一化，再比较方向。所有距离都在 UMAP 投影前计算。
+
+- 类内距离取同一情绪中所有不同样本对的平均欧氏距离，再对五种情绪取等权平均。每类的均值都下降，总体从 0.701 降至 0.352，下降 49.8%。
+- 类间距离将每种情绪视为一个经验分布，类内每条录音等权。用 [SciPy 的多维 Wasserstein-1](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wasserstein_distance_nd.html) 计算两个分布之间的最小平均搬运距离，代价为欧氏距离。十个不同情绪对的距离都下降，等权平均从 0.878 降至 0.712，下降 18.9%。
+- 类间均值除以类内均值从 1.25 增至 2.02。这个比值描述两种距离的相对大小。类内距离降幅更大，绝对类间距离也在缩小。独立计算的余弦轮廓系数从 0.348 增至 0.512。各项统计使用未舍入数值计算，结论限于这组样本。
+
 ### 复现原版的十对参考
 
 [原版推理代码](https://github.com/ChanHyeok-Choi/C-MET/blob/44ccf3a88cf46b4db56755ca93f2fad12a660fbb/inference.py#L173-L184)独立抽取 10 条目标语气和 10 条中性语音，分别求均值再相减。[图 2 动画](https://smallyang688.github.io/C-MET-PlusPlus-Page/?present=1&step=average#fig-pipeline)将两组录音按抽样顺序排列，逐行计算 Δaᵢ = E(目标ᵢ) − E(中性ᵢ)，把十个差相加再除以十，结果相同。录音无需同人同句。

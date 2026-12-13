@@ -344,6 +344,11 @@ def build_zero_leakage_esp():
     }
     # Project the same sampled pairs in both dimensions. The quantitative
     # metrics above always use the original 1,024-dimensional directions.
+    distances = speech_distances(X_raw, X_esp, y_emo)
+    with (Path(OUT_A_DIR) / "esp_distances.json").open("w") as f:
+        json.dump(distances, f, indent=2, allow_nan=False)
+        f.write("\n")
+
     for dim, filename in [(2, "umap_esp.json"), (3, "umap_esp_3d.json")]:
         coords = project_speech(X_raw, X_esp, dim)
         points = [
@@ -357,6 +362,52 @@ def build_zero_leakage_esp():
         with path.open("w") as f:
             json.dump(payload, f)
         print(f"Saved {dim}D UMAP visualization -> {path} ({len(points)} points)")
+
+
+def speech_distances(raw, purified, labels):
+    """Compare emotion distributions before UMAP on exactly the plotted reference pairs."""
+    from itertools import combinations
+    from scipy.spatial.distance import pdist
+    from scipy.stats import wasserstein_distance_nd
+
+    labels = np.asarray(labels)
+    names = sorted(set(labels.tolist()))
+    if raw.shape != purified.shape or len(raw) != len(labels):
+        raise ValueError("Expected the same clips and labels in both views")
+    if len(names) < 2 or any(np.sum(labels == key) < 2 for key in names):
+        raise ValueError("Need at least two classes and two clips per class")
+
+    def groups(x):
+        # ESP calibrates magnitudes. Compare directions using the same
+        # Euclidean ground distance for both within and between measures.
+        x = np.asarray(x, dtype=np.float64)
+        norms = np.linalg.norm(x, axis=1, keepdims=True)
+        if np.any(norms == 0) or not np.isfinite(norms).all():
+            raise ValueError("All speech vectors need a finite, nonzero norm")
+        unit = x / norms
+        return {key: unit[labels == key] for key in names}
+
+    views = {"raw": groups(raw), "esp": groups(purified)}
+    within = [
+        {"emotion": key, "n": int(np.sum(labels == key)),
+         **{view: float(pdist(group[key]).mean()) for view, group in views.items()}}
+        for key in names
+    ]
+    between = [
+        {"pair": [a, b],
+         **{view: float(wasserstein_distance_nd(group[a], group[b]))
+            for view, group in views.items()}}
+        for a, b in combinations(names, 2)
+    ]
+    # Give each class (and each unordered pair) one vote, regardless of size.
+    means = {}
+    for view in views:
+        spread = float(np.mean([row[view] for row in within]))
+        separation = float(np.mean([row[view] for row in between]))
+        means[view] = {"within": spread, "wasserstein1": separation,
+                       "ratio": separation / spread}
+    return {"n": len(labels), "dimension": raw.shape[1], "normalization": "L2",
+            "metric": "euclidean", "within": within, "between": between, "means": means}
 
 
 def project_speech(raw, purified, dimensions):
