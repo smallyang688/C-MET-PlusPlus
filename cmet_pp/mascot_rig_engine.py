@@ -1,18 +1,10 @@
-"""
-Step 4B: C-MET++ Topology-Free Semantic Mascot Retargeting Engine (for Non-Human Characters: Nailong, Naiwa, Naidan).
+"""Rule-based expression rendering for Nailong, Naiwa and Naidan.
 
-Why this exists (Scientific Story):
-  - Tier 1/2 characters (Real Humans: Trump, Justin Sun; 3D Humanoid: Doubao) share human facial topology
-    and are cleanly rescued by Backend-Decoupled LivePortrait (3D implicit keypoints driven by C-MET++).
-  - Tier 3 characters (Nailong, Naiwa, Naidan — especially Naidan, a literal yellow egg with 0 nose, 0 ears,
-    0 neck!) violate BOTH EDTalk's human GAN manifold AND standard human/animal landmark detectors.
-  - This engine extracts continuous frame-level Facial Action Units (MAR, asymmetric smile_L/R, eye_L/R,
-    brow_L/R, head pose) + Track B1 speech prosody directly from our C-MET++ edited driving sequence,
-    and retargets them onto any non-human mascot via:
-      1. Seamless mouth-region base inpainting (zero ghosting of static neutral mouth);
-      2. 3D-shaded skin-matched dynamic eyelids/brows (V-furrow angry, inverted-V crying, asymmetric sarcastic);
-      3. 2x supersampled anti-aliased procedural cartoon mouth (shaded interior, tongue, asymmetric smirk);
-      4. Smooth silhouette-masked elastic squash-and-stretch + cheek warp (keeps backgrounds 100% static!).
+Each character uses manually placed anchors and an emotion preset. When the
+C-MET++ trace is available, the motion signal blends dialogue prosody (65%)
+with the normalized length of each human facial edit (35%). The per-frame
+input from the connector is a single magnitude. The rig supplies the mapping
+to character movement, and the dialogue also controls mouth opening.
 """
 
 import os

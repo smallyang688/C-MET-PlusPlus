@@ -109,6 +109,14 @@ python cmet_pp/export_motion.py > motion.json
 - [动作控制与微调](cmet_pp/export_motion.py)在 CPU 上复算十对参考、无微调的动作控制实验。65 帧样例的第 27 帧由三个窗口覆盖。重叠图取第 9 个系数，限幅和门控图取十维变化的长度。微调另用训练集的一对样本，展示 60 帧中最突出的 21 帧如何确定训练目标。蒸馏的箭头是示意图。
 - 网页将前者的 JSON 放到 `speech` 键下，与后者的 `motion` 和 `training` 两个键一起写入 `window.METHOD_DATA`。所有样例用于解释算法，汇总结果见上面的评测表。
 
+### 非人角色复用的信号
+
+[正文图 7a](https://smallyang688.github.io/C-MET-PlusPlus-Page/#fig-mascots)并排展示奶龙、奶蛙和奶蛋。三条演示分别使用 MEAD 的开心、愤怒、悲伤均值减中性均值，调用微调连接器和动作控制，在人脸上计算十维表情改动。每帧只把它的长度传给角色渲染器。角色的情绪预设和五官锚点由人工指定。三条台词不同，实验没有使用单对 ESP。
+
+[角色渲染器](cmet_pp/mascot_rig_engine.py)将台词韵律与归一化后的改动长度按 65% 和 35% 混合，控制动作强弱。比例只描述这条控制曲线。嘴巴开合还使用音频特征，眼泪由悲伤模板触发。该演示说明强度信号可以跨角色复用，未检验陌生角色上的零样本情绪迁移。
+
+如已准备好原始台词录音、脚本清单和 [render_canonical_driving.py](cmet_pp/render_canonical_driving.py) 产生的强度缓存，在项目根目录运行 `python -m cmet_pp.export_mascot_drives > drives.json`。导出脚本会对照渲染器复核每帧融合结果。网页[曲线数据](https://github.com/smallyang688/C-MET-PlusPlus-Page/blob/main/js/mascot-data.js)以每秒 25 帧保存两条输入，保留四位小数。
+
 ### 复现原版的十对参考
 
 [原版推理代码](https://github.com/ChanHyeok-Choi/C-MET/blob/44ccf3a88cf46b4db56755ca93f2fad12a660fbb/inference.py#L173-L184)独立抽取 10 条目标语气和 10 条中性语音，分别求均值再相减。[图 2 动画](https://smallyang688.github.io/C-MET-PlusPlus-Page/?present=1&step=average#fig-pipeline)将两组录音按抽样顺序排列，逐行计算 Δaᵢ = E(目标ᵢ) − E(中性ᵢ)，把十个差相加再除以十，结果相同。录音无需同人同句。
