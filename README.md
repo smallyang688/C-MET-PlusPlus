@@ -96,6 +96,19 @@ python cmet_pp/eval_full1546.py
 - 类间距离将每种情绪视为一个经验分布，类内每条录音等权。用 [SciPy 的多维 Wasserstein-1](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wasserstein_distance_nd.html) 计算两个分布之间的最小平均搬运距离，代价为欧氏距离。十个不同情绪对的距离都下降，等权平均从 0.878 降至 0.712，下降 18.9%。
 - 类间均值除以类内均值从 1.25 增至 2.02。这个比值描述两种距离的相对大小。类内距离降幅更大，绝对类间距离也在缩小。独立计算的余弦轮廓系数从 0.348 增至 0.512。各项统计使用未舍入数值计算，结论限于这组样本。
 
+### 导出课堂演示的方法动画
+
+在仓库根目录运行。需要先按上文准备 CREMA-D 录音、训练和测试表情缓存、原版连接器权重和拟合好的 ESP 模型。可直接查看[网页的动画数据](https://github.com/smallyang688/C-MET-PlusPlus-Page/blob/main/js/method-data.js)。
+
+```bash
+python -m cmet_pp.export_speech > speech.json
+python cmet_pp/export_motion.py > motion.json
+```
+
+- [语音提纯](cmet_pp/export_speech.py)将 5,373 段训练语音投到六个类别均值的前两个主轴上，显示类内波动。再用图 3 对应的一对愤怒和中性录音展示中性锚点、维纳滤波和软投影。32 × 32 色图按原顺序排列 1,024 个分量，以每个向量的三倍均方根截断、量化。投影和量化只用于显示。
+- [动作控制与微调](cmet_pp/export_motion.py)在 CPU 上复算十对参考、无微调的动作控制实验。65 帧样例的第 27 帧由三个窗口覆盖。重叠图取第 9 个系数，限幅和门控图取十维变化的长度。微调另用训练集的一对样本，展示 60 帧中最突出的 21 帧如何确定训练目标。蒸馏的箭头是示意图。
+- 网页将前者的 JSON 放到 `speech` 键下，与后者的 `motion` 和 `training` 两个键一起写入 `window.METHOD_DATA`。所有样例用于解释算法，汇总结果见上面的评测表。
+
 ### 复现原版的十对参考
 
 [原版推理代码](https://github.com/ChanHyeok-Choi/C-MET/blob/44ccf3a88cf46b4db56755ca93f2fad12a660fbb/inference.py#L173-L184)独立抽取 10 条目标语气和 10 条中性语音，分别求均值再相减。[图 2 动画](https://smallyang688.github.io/C-MET-PlusPlus-Page/?present=1&step=average#fig-pipeline)将两组录音按抽样顺序排列，逐行计算 Δaᵢ = E(目标ᵢ) − E(中性ᵢ)，把十个差相加再除以十，结果相同。录音无需同人同句。
