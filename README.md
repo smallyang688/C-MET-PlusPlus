@@ -28,6 +28,7 @@
 | [track_a/text_bridge.py](cmet_pp/track_a/text_bridge.py) | 把中英文情绪描述映射到语音情绪空间 |
 | [track_b/](cmet_pp/track_b/) | 依据韵律调节强度，平滑表情轨迹并约束幅度 |
 | [train_cmetpp_b3.py](cmet_pp/train_cmetpp_b3.py) | 用特征监督和教师蒸馏微调表情连接器 |
+| [fit_sarcasm.py](cmet_pp/fit_sarcasm.py) | 用七个基本情绪方向拟合讽刺语气，再比较原版连接器的表情预测 |
 | [runs/](cmet_pp/runs/) | 全量评测、开发集消融、跨角色测试和扩展情绪分析 |
 | [render_story_demos.py](cmet_pp/render_story_demos.py) | 生成展示用的驱动序列 |
 | [mascot_rig_engine.py](cmet_pp/mascot_rig_engine.py) | 用规则将表情和韵律信号映射到卡通角色 |
@@ -78,6 +79,19 @@ python cmet_pp/extract_train_edtalk.py
 python cmet_pp/track_a/esp.py
 python cmet_pp/train_cmetpp_b3.py
 python cmet_pp/eval_full1546.py
+```
+
+### 复现讽刺语气的组合实验
+
+[网页动画](https://smallyang688.github.io/C-MET-PlusPlus-Page/?present=1&step=sarcasm#fig-pipeline)用 25 条合成讽刺语音和 160 条 MEAD 中性语音的均值差作为目标。我们用七个基本情绪相对中性的均值差做最小二乘拟合，各权重非负且总和为 1。所得百分比只描述这组录音在该约束下的拟合。原版连接器接收完整的 1,024 维语音差向量。
+
+[结果](cmet_pp/runs/sarcasm_fit.json)中，拟合向量与目标的余弦为 0.960。[另一项投影实验](cmet_pp/compute_zeroshot_anatomy.py)放宽权重约束，得到 0.9642。我们还保持原版连接器、初始零残差和 40 个中性表情窗口（7 位说话人）相同，分别输入目标、拟合向量和开心方向。逐窗将 5 × 10 的预测残差展平后，与目标输入下的预测比较，拟合的平均余弦为 0.965，仅开心为 0.922。这项检查衡量模型输出的一致性。观众是否听出或看出讽刺仍需单独评测。
+
+准备好上游 C-MET 权重及上面的两份特征缓存 `repo_e2v.pt`、`cremad_edtalk_2069.pt` 后，在仓库根目录使用 CPU 运行下列命令。第二条导出供网页使用的组均值差和汇总分数。
+
+```bash
+python cmet_pp/fit_sarcasm.py
+python cmet_pp/fit_sarcasm.py --web > sarcasm-data.js
 ```
 
 ### 可选的展示组件

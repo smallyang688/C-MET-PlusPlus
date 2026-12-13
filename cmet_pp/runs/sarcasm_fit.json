@@ -1,0 +1,53 @@
+{
+  "checkpoint": "C-MET/checkpoints/_epoch_2105_checkpoint_step000200000.pth",
+  "sarcastic_clips": 25,
+  "neutral_reference_clips": 160,
+  "neutral_windows": 40,
+  "unique_speakers": 7,
+  "windows_per_speaker": [
+    3,
+    4,
+    6,
+    6,
+    6,
+    7,
+    8
+  ],
+  "simplex_weights": {
+    "angry": 0.0,
+    "contempt": 0.30918020370900695,
+    "disgusted": 0.06749399574152862,
+    "fear": 0.0,
+    "happy": 0.44359587436498904,
+    "sad": 0.052028663623919065,
+    "surprised": 0.12770126256055614
+  },
+  "unconstrained_audio_cosine": 0.9642099508831545,
+  "audio_cosine_simplex": 0.9595517173972423,
+  "audio_cosine_happy": 0.9201489407557588,
+  "per_window_output_cosines_vs_sarcastic": {
+    "simplex_fit": {
+      "mean": 0.9650247811850395,
+      "median": 0.9775295697925375,
+      "min": 0.8186947928979785,
+      "max": 0.9949358281892001,
+      "p10": 0.9190952332544223,
+      "cosine_of_mean_residuals_10d": 0.9798762232976597,
+      "cosine_of_mean_residuals_50d": 0.9798762126815033,
+      "mean_norm_ratio": 0.9786450510891982,
+      "relative_l2_error": 0.2523117049874204
+    },
+    "happy_only": {
+      "mean": 0.922449189259521,
+      "median": 0.9271670716027036,
+      "min": 0.8007706532624924,
+      "max": 0.972216433739607,
+      "p10": 0.8852646728426457,
+      "cosine_of_mean_residuals_10d": 0.9521849567064858,
+      "cosine_of_mean_residuals_50d": 0.9521849554976899,
+      "mean_norm_ratio": 1.0998012982807945,
+      "relative_l2_error": 0.4239974247403944
+    }
+  },
+  "windows_higher_cosine_for_simplex": 35
+}
